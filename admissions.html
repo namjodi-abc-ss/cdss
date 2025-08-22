@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namjodi-abc Secondary School - Admissions</title>
+<style>
+/* ===== Global Styles ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    min-height: 100vh;
+}
+
+/* Page Wrapper */
+.page-wrapper {
+    display: flex;
+    max-width: 1100px;
+    width: 95%;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+/* Sidebar */
+#sidebar {
+    width: 180px;
+    background: indigo;
+    color: white;
+    padding: 15px 8px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; 
+    bottom: 0;
+    left: calc(50% - 550px);
+    overflow-y: auto;
+    border-radius: 12px 0 0 12px;
+    text-align: center;
+    z-index: 5;
+}
+#sidebar img.logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid white;
+}
+#sidebar h2 { font-size: 1rem; margin: 5px 0; }
+#sidebar p.motto { font-size: 0.8rem; font-style: italic; margin-bottom: 10px; color: #ddd; }
+#sidebar ul { list-style: none; padding: 0; margin: 0; }
+#sidebar ul li { margin: 2px 0; }
+#sidebar ul li a {
+    color: white; text-decoration: none; font-weight: bold;
+    display: block; padding: 6px; border-radius: 6px;
+    transition: background 0.3s;
+    font-size: 0.85rem;
+}
+#sidebar ul li a:hover, #sidebar ul li a.active { background: #444; }
+
+/* Main Content */
+.main-content {
+    margin-left: 200px;
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: indigo;
+    margin-bottom: 20px;
+}
+
+/* Sections */
+.section {
+    background: #f0f8ff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+.section h3 { color: #4B0082; margin-bottom: 10px; }
+.section p, .section ul, .section li { color: #333; line-height: 1.6; }
+.section ul { padding-left: 20px; }
+.section img { width: 100%; max-width: 500px; border-radius: 12px; display: block; margin: 15px auto; }
+
+/* Buttons */
+.button {
+    display: inline-block;
+    background-color: #4B0082;
+    color: white;
+    padding: 8px 15px;
+    margin: 5px 5px 0 0;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.3s;
+}
+.button:hover { background-color: #6A5ACD; }
+
+/* Footer */
+footer {
+    background: cadetBlue;
+    color: white;
+    text-align: center;
+    padding: 10px 0;
+    font-size: 14px;
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1100px;
+    border-radius: 0 0 12px 12px;
+    z-index: 10;
+}
+footer p { margin: 4px 0; }
+footer a { color: yellow; text-decoration: none; font-weight: bold; }
+
+/* ===== Responsive ===== */
+@media(max-width: 900px){
+    .page-wrapper { flex-direction: column; }
+    #sidebar {
+        position: relative;
+        width: 100%;
+        left: 0;
+        top: 0;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+    }
+    #sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    #sidebar ul li {
+        margin: 0;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+    #sidebar ul li a { padding: 10px 6px; font-size: 0.9rem; }
+    .main-content { margin-left: 0; padding: 15px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrapper">
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <img src="images/school-logo.png" alt="School Logo" class="logo">
+        <h2>Namjodi-abc</h2>
+        <p class="motto">"Excellence Through Knowledge and Character"</p>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="admissions.html" class="active">Admissions</a></li>
+            <li><a href="staff.html">Staff</a></li>
+            <li><a href="students.html">Student Life</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <h1 class="page-header">Admissions</h1>
+
+        <div class="section">
+            <h3>Eligibility Criteria</h3>
+            <ul>
+                <li>Students must meet government selection standards for regular admission.</li>
+                <li>Completion of primary school and passing the Malawi National Primary School Certificate Examination (PSE) for Form 1 entry.</li>
+                <li>ODEL (Open Distance Education Learning) students must also have passed the Primary School Leaving Certificate (PSLC) exams for Form 1 entry.</li>
+                <li>ODEL students need to complete a special enrollment form before being admitted.</li>
+                <li>Commitment to uphold school rules, discipline, and values.</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Application Process</h3>
+            <ol>
+                <li>Complete the admission form (available for download below).</li>
+                <li>Attach certified copies of primary school certificates or other relevant documents.</li>
+                <li>Submit the application to the school administration office or via email.</li>
+                <li>Wait for government selection approval or ODEL enrollment confirmation.</li>
+            </ol>
+            <a href="downloads/admission_form.pdf" class="button" download>Download Admission Form</a>
+        </div>
+
+        <div class="section">
+            <h3>School Fees</h3>
+            <p>As a government school, fees are standardized according to government policy. ODEL students may also have additional fees depending on materials provided.</p>
+            <a href="downloads/fee_structure.pdf" class="button" download>Download Fee Structure</a>
+        </div>
+
+        <div class="section">
+            <h3>Other Materials</h3>
+            <p>Additional information, school regulations, and guidelines are provided below:</p>
+            <a href="downloads/school_guidelines.pdf" class="button" download>Download School Guidelines</a>
+            <a href="downloads/timetable.pdf" class="button" download>Download Timetable</a>
+             </div><hr style="border: 2px solid green">  
+</div> 
+    
+
+</div>
+<br><br><br><br>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Namjodi-abc Secondary School | Designed with ❤️ by Mnzathu | 📍 Thyolo, Malawi | 📞 +265 993 816 460 | ✉ namjodiabcshed@gmail.com</p>
+    <p>
+        <a href="https://wa.me/265888954444" target="_blank">WhatsApp</a> |
+        <a href="https://facebook.com/namjodiabcschool" target="_blank">Facebook</a> |
+        <a href="mailto:namjodiabcshed@gmail.com">Email</a>
+    </p>
+</footer>
+
+</body>
+</html>

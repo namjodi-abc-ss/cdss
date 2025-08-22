@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namjodi-abc Secondary School - Staff</title>
+<style>
+/* ===== Global Styles ===== */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    color: #333;
+    min-height: 100vh;
+}
+.page-wrapper {
+    display: flex;
+    max-width: 1100px;
+    width: 95%;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Sidebar */
+#sidebar {
+    width: 160px;
+    background: indigo;
+    color: white;
+    padding: 15px 8px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; 
+    bottom: 0;
+    left: calc(50% - 550px);
+    overflow-y: auto;
+    border-radius: 12px 0 0 12px;
+    text-align: center;
+    z-index: 5;
+}
+#sidebar img.logo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid white;
+}
+#sidebar h2 { font-size: 1rem; margin: 5px 0; }
+#sidebar p.motto { font-size: 0.8rem; font-style: italic; margin-bottom: 10px; color: #ddd; }
+#sidebar ul { list-style: none; padding: 0; margin: 0; }
+#sidebar ul li { margin: 2px 0; }
+#sidebar ul li a {
+    color: white; text-decoration: none; font-weight: bold;
+    display: block; padding: 6px; border-radius: 6px;
+    transition: background 0.3s;
+    font-size: 0.85rem;
+}
+#sidebar ul li a:hover, #sidebar ul li a.active { background: #444; }
+
+/* Main Content */
+.main-content {
+    margin-left: 160px;
+    flex: 1;
+    padding: 20px;
+    box-sizing: border-box;
+    display: none; /* hidden until pass key entered */
+}
+
+/* Page Header */
+.page-header {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: indigo;
+    margin-bottom: 20px;
+}
+
+/* Sections */
+.section {
+    background: #f0f8ff;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+.section h3 { color: #4B0082; margin-bottom: 10px; }
+.section p, .section ul { color: #333; line-height: 1.6; }
+.section img { width: 100%; max-width: 500px; border-radius: 12px; display: block; margin: 15px auto; }
+.links-list { list-style: disc; padding-left: 20px; }
+.links-list li { margin-bottom: 8px; }
+
+/* Footer (shorter like Achievements page) */
+footer {
+    background: cadetBlue;
+    color: white;
+    text-align: center;
+    padding: 6px 0; /* shorter padding */
+    font-size: 13px; /* smaller font */
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 1100px;
+    border-radius: 0 0 12px 12px;
+    z-index: 10;
+}
+footer p { margin: 2px 0; }
+footer a { color: yellow; text-decoration: none; font-weight: bold; }
+
+/* Password Overlay */
+#passwordOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    z-index: 1000;
+}
+#passwordOverlay input {
+    padding: 10px;
+    margin-top: 10px;
+    width: 220px;
+    border-radius: 6px;
+    border: none;
+}
+#errorMsg {
+    color: red;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    height: 18px;
+}
+
+/* ===== Responsive ===== */
+@media(max-width: 900px){
+    .page-wrapper { flex-direction: column; }
+    #sidebar {
+        position: relative;
+        width: 100%;
+        left: 0;
+        top: 0;
+        border-radius: 12px 12px 0 0;
+        overflow: hidden;
+    }
+    #sidebar ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+    }
+    #sidebar ul li {
+        margin: 0;
+        flex: 1 1 auto;
+        text-align: center;
+    }
+    #sidebar ul li a {
+        display: block;
+        padding: 10px 6px;
+        font-size: 0.9rem;
+    }
+    .main-content { margin-left: 0; padding: 15px; }
+    footer { width: 100%; border-radius: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- Password Overlay -->
+<div id="passwordOverlay">
+    <h2>Enter pass key to view Staff page</h2>
+    <input type="password" id="passwordInput" placeholder="Enter pass key" maxlength="7">
+    <div id="errorMsg"></div>
+</div>
+
+<div class="page-wrapper">
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <img src="images/school-logo.png" alt="School Logo" class="logo">
+        <h2>Namjodi-abc</h2>
+        <p class="motto">"Excellence Through Knowledge and Character"</p>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="academics.html">Academics</a></li>
+            <li><a href="departments.html">Departments</a></li>
+            <li><a href="admissions.html">Admissions</a></li>
+            <li><a href="staff.html" class="active">Staff</a></li>
+            <li><a href="students.html">Student Life</a></li>
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="contentWrapper">
+        <h1 class="page-header">Staff</h1>
+
+        <div class="section">
+            <h3>Teacher Stories & Announcements</h3>
+            <img src="images/teacher1.jpg" alt="Teacher Story">
+            <p>Mr. Chikondi organized a science fair for students that attracted local media attention. Students presented innovative projects and demonstrated practical skills.</p>
+            <img src="images/teacher2.jpg" alt="Teacher Story">
+            <p>Ms. Grace led a student exchange program to a nearby school, promoting leadership and collaboration among learners.</p>
+        </div>
+
+        <div class="section">
+            <h3>Staff Links</h3>
+            <ul class="links-list">
+                <li><a href="https://sites.google.com/view/namjodi-abc/media/assessments">Mnzathu EduReport</a></li>
+                <li><a href="view-data.html">View School Data</a></li>
+                <li><a href="download-timetable.html">Download Timetable</a></li>
+                <li><a href="download-calendar.html">Download Calendar of Events</a></li>
+                <li><a href="download-duty-roster.html">Download Duty Roster</a></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>View Student Results</h3>
+            <ul class="links-list">
+                <li><a href="results-term1.html">Term 1 Results</a></li>
+                <li><a href="results-term2.html">Term 2 Results</a></li>
+                <li><a href="results-term3.html">Term 3 Results</a></li>
+                <li><a href="results-jce.html">JCE Results</a></li>
+                <li><a href="results-msce.html">MSCE Results</a></li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>Syllabus Downloads</h3>
+            <ul class="links-list">
+                <li><a href="syllabus/junior/English-junior-syllabus.pdf">English (Junior)</a></li>
+                <li><a href="syllabus/senior/English-senior-syllabus.pdf">English (Senior)</a></li>
+                <li><a href="syllabus/junior/Agriculture-junior-syllabus.pdf">Agriculture (Junior)</a></li>
+                <li><a href="syllabus/senior/Agriculture-senior-syllabus.pdf">Agriculture (Senior)</a></li>
+                <li><a href="syllabus/junior/Biology-junior-syllabus.pdf">Biology (Junior)</a></li>
+                <li><a href="syllabus/senior/Biology-senior-syllabus.pdf">Biology (Senior)</a></li>
+                <li><a href="syllabus/junior/Bible-knowledge.pdf">Bible Knowledge (Junior)</a></li>
+                <li><a href="syllabus/senior/Bible-knowledge.pdf">Bible Knowledge (Senior)</a></li>
+                <li><a href="syllabus/junior/Chemistry.pdf">Chemistry (Junior)</a></li>
+                <li><a href="syllabus/senior/Chemistry-senior-syllabus.pdf">Chemistry (Senior)</a></li>
+                <li><a href="syllabus/junior/Chichewa-junior-syllabus.pdf">Chichewa (Junior)</a></li>
+                <li><a href="syllabus/senior/Chichewa-senior-syllabus.pdf">Chichewa (Senior)</a></li>
+                <li><a href="syllabus/junior/Geography-junior-syllabus.pdf">Geography (Junior)</a></li>
+                <li><a href="syllabus/senior/Geography-senior-syllabus.pdf">Geography (Senior)</a></li>
+                <li><a href="syllabus/junior/History-junior-syllabus.pdf">History (Junior)</a></li>
+                <li><a href="syllabus/senior/History-senior-syllabus.pdf">History (Senior)</a></li>
+                <li><a href="syllabus/junior/Mathematics-junior-syllabus.pdf">Mathematics (Junior)</a></li>
+                <li><a href="syllabus/senior/Mathematics-senior-syllabus.pdf">Mathematics (Senior)</a></li>
+                <li><a href="syllabus/junior/Life-skills-junior-syllabus.pdf">Life Skills (Junior)</a></li>
+                <li><a href="syllabus/senior/Life-skills-senior-syllabus.pdf">Life Skills (Senior)</a></li>
+                <li><a href="syllabus/junior/Physics-junior-syllabus.pdf">Physics (Junior)</a></li>
+                <li><a href="syllabus/senior/Physics-senior-syllabus.pdf">Physics (Senior)</a></li>
+                <li><a href="syllabus/junior/Social-studies-junior-syllabus.pdf">Social Studies (Junior)</a></li>
+                <li><a href="syllabus/senior/Social-studies-senior-syllabus.pdf">Social Studies (Senior)</a></li>
+            </ul>
+        </div><hr style="border: 2px solid green">  
+</div> 
+    
+
+</div>
+<br><br><br><br>
+
+<!-- Footer -->
+<footer>
+    <p>© 2025 Namjodi-abc Secondary School | Designed with ❤️ by Mnzathu | 📍 Thyolo, Malawi | 📞 +265 993 816 460 | ✉ namjodiabcshed@gmail.com</p>
+    <p>
+        <a href="https://wa.me/265888954444" target="_blank">WhatsApp</a> |
+        <a href="https://facebook.com/namjodiabcschool" target="_blank">Facebook</a> |
+        <a href="mailto:namjodiabcshed@gmail.com">Email</a>
+    </p>
+</footer>
+
+<script>
+// Password Overlay logic
+const passwordInput = document.getElementById('passwordInput');
+const errorMsg = document.getElementById('errorMsg');
+const mainContent = document.getElementById('contentWrapper');
+
+passwordInput.addEventListener('input', () => {
+    const val = passwordInput.value;
+    if(val.toLowerCase() === 'abc4444') {
+        document.getElementById('passwordOverlay').style.display = 'none';
+        mainContent.style.display = 'block';
+    } else if(val.length === 7) {
+        errorMsg.textContent = 'Wrong pass key';
+    } else {
+        errorMsg.textContent = '';
+    }
+});
+</script>
+
+</body>
+</html>
